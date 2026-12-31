@@ -68,8 +68,9 @@ How it was set up (already done; for setting up again):
    both values (alphanumeric, so the password is safe in `DATABASE_URL`) and keeps the existing
    ones on later renders. (That needs a renderer with cluster access: one rendering without it
    would generate new values every time.)
-2. **The repository**: this one, `aidenharwood/portfolio-node-mmo`, with the same secrets as the
-   other app repos: `GHCR_USERNAME`, `GHCR_PAT` and `GH_PAT`.
+2. **The repository**: this one, `aidenharwood/portfolio-node-mmo`. It needs no secrets, only write
+   access to the `portfolio/cel-blade` package (in the package's settings, under Actions access).
+   The shared pipeline in `portfolio-games` does the rest.
 3. **The chart**: `templates/cel-blade/` in `portfolio-helm-website`.
    - Set `ADMINS` on the realm StatefulSet to your account name.
    - Push. Argo CD creates Postgres, the services and the ingress straight away. The gateway and
